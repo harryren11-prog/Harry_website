@@ -1,0 +1,32 @@
+{
+  "name": "harry-website",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/400",
+      "/500",
+      "/api/notes",
+      "/api/notes/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NOTES",
+        "class_name": "Guestbook"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "guestbook-v1",
+      "new_sqlite_classes": [
+        "Guestbook"
+      ]
+    }
+  ]
+}
